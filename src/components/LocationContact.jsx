@@ -5,7 +5,7 @@ import BrandLogo from './BrandLogo';
 
 export default function LocationContact({ onOpenBooking }) {
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-[#F4EFE6] text-dark-charcoal relative">
+    <section id="contact" className="py-20 sm:py-28 bg-[#FAF7F2] text-dark-charcoal relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -19,12 +19,12 @@ export default function LocationContact({ onOpenBooking }) {
           </div>
 
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-forest-dark tracking-tight mb-4">
-            Visit Parvat Valley Resort
+            Your Retreat <span className="italic font-normal text-muted-gold">Awaits.</span>
           </h2>
 
           <p className="text-base sm:text-lg text-dark-charcoal/80 font-light leading-relaxed">
-            Conveniently situated along Kharekhari Road, near Savitri Mata Mandir in Pushkar. 
-            Reach out directly for reservations, driving directions, or special stay requests.
+            Conveniently situated in Tapovan, Rishikesh, nestled amidst peaceful green Himalayan hillsides. 
+            Reach out directly for room reservations, retreat group bookings, or travel directions.
           </p>
         </div>
 
@@ -47,34 +47,46 @@ export default function LocationContact({ onOpenBooking }) {
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-wider text-forest-green font-bold">
-                      Resort Address
+                      Retreat Address
                     </h4>
                     <p className="text-sm text-dark-charcoal/90 mt-1 leading-relaxed">
-                      Kharekhari Road, near Savitri Mata Mandir,<br />
-                      Pushkar, Rajasthan 305022, India.
+                      Tapovan, Rishikesh,<br />
+                      Uttarakhand 249192, India.
                     </p>
                   </div>
                 </div>
 
-                {/* Telephone */}
+                {/* Telephone & WhatsApp */}
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-lg bg-sand-beige/50 border border-muted-gold/30 flex items-center justify-center text-forest-green shrink-0 mt-0.5">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-wider text-forest-green font-bold">
-                      Telephone & WhatsApp
+                      Direct Telephone & WhatsApp
                     </h4>
-                    <p className="text-sm font-semibold text-forest-dark mt-1">
-                      <a
-                        href={`tel:${RESORT_INFO.contact.phoneRaw}`}
-                        className="hover:text-muted-gold transition-colors inline-block mr-2"
-                      >
-                        +91 96363 52306
-                      </a>
-                    </p>
-                    <p className="text-xs text-dark-charcoal/60 mt-0.5">
-                      Available for voice calls & WhatsApp messaging
+                    <div className="mt-1 space-y-1">
+                      <p className="text-sm font-semibold text-forest-dark">
+                        <a
+                          href={`tel:${RESORT_INFO.contact.phonePrimaryRaw}`}
+                          className="hover:text-muted-gold transition-colors inline-block mr-3"
+                        >
+                          +91 96363 52306
+                        </a>
+                        <span className="text-[11px] text-muted-gold font-normal">(Primary WhatsApp)</span>
+                      </p>
+                      <p className="text-sm font-semibold text-forest-dark">
+                        <a
+                          href={`tel:${RESORT_INFO.contact.phoneSecondaryRaw}`}
+                          className="hover:text-muted-gold transition-colors inline-block mr-3"
+                        >
+                          +91 91192 12306
+                        </a>
+                        <span className="text-[11px] text-muted-gold font-normal">(Direct Line)</span>
+                      </p>
+                    </div>
+                    <p className="text-xs text-dark-charcoal/60 mt-1.5">
+                      Available daily for voice calls, queries & instant WhatsApp support
                     </p>
                   </div>
                 </div>
@@ -86,7 +98,7 @@ export default function LocationContact({ onOpenBooking }) {
                   </div>
                   <div>
                     <h4 className="text-xs uppercase tracking-wider text-forest-green font-bold">
-                      Check-in / Check-out
+                      Check-in / Check-out Timings
                     </h4>
                     <div className="flex items-center gap-6 mt-1 text-sm text-dark-charcoal/90">
                       <div>
@@ -115,11 +127,11 @@ export default function LocationContact({ onOpenBooking }) {
 
               <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 sm:gap-3">
                 <a
-                  href={`tel:${RESORT_INFO.contact.phoneRaw}`}
+                  href={`tel:${RESORT_INFO.contact.phonePrimaryRaw}`}
                   className="bg-sand-beige hover:bg-sand-beige/80 text-forest-dark py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-1.5 transition-colors border border-muted-gold/40 min-h-[44px] touch-manipulation active:scale-95"
                 >
                   <Phone className="w-3.5 h-3.5 text-forest-green" />
-                  <span>Call Resort</span>
+                  <span>Call Primary</span>
                 </a>
 
                 <a
@@ -144,7 +156,7 @@ export default function LocationContact({ onOpenBooking }) {
                 <div className="flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-forest-green shrink-0" />
                   <span className="text-[11px] sm:text-xs font-semibold text-forest-dark uppercase tracking-wider truncate">
-                    Savitri Mata Mandir Foothills, Pushkar
+                    Tapovan, Rishikesh, Uttarakhand
                   </span>
                 </div>
                 <a
@@ -161,7 +173,7 @@ export default function LocationContact({ onOpenBooking }) {
               {/* Map Iframe */}
               <div className="relative w-full h-[260px] xs:h-[300px] sm:h-[400px] flex-grow bg-sand-beige/30">
                 <iframe
-                  title="Parvat Valley Resort Location Map"
+                  title="Nature Nest Retreat Location Map"
                   src={RESORT_INFO.googleMapsEmbed}
                   width="100%"
                   height="100%"
@@ -174,8 +186,8 @@ export default function LocationContact({ onOpenBooking }) {
               </div>
 
               {/* Driving Note */}
-              <div className="p-4 bg-warm-ivory text-xs text-dark-charcoal/70 text-left border-t border-sand-beige">
-                <strong>Arrival Note:</strong> Located just off Kharekhari Road near the Savitri Mata Temple base. On-site secure parking is available for guests traveling by car or private taxi.
+              <div className="p-4 bg-warm-ivory text-xs text-dark-charcoal/75 text-left border-t border-sand-beige">
+                <strong>Arrival Note:</strong> Conveniently located in Tapovan, Rishikesh. Easily reachable from Laxman Jhula Road, Rishikesh Railway Station (approx. 5 km), and Dehradun Jolly Grant Airport (approx. 21 km). On-site guest parking is available.
               </div>
             </div>
           </div>

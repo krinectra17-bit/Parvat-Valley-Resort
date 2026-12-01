@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Calendar, User, Phone, Home, MessageSquare, ShieldCheck, CheckCircle2, AlertCircle } from 'lucide-react';
-import { RESORT_INFO } from '../data/resortData';
+import { Calendar, User, Phone, Home, MessageSquare, ShieldCheck, CheckCircle2, AlertCircle, UtensilsCrossed } from 'lucide-react';
+import { RESORT_INFO, ROOM_CATEGORIES, MEAL_PLANS } from '../data/resortData';
 
 function getDefaultDates() {
   const d = new Date();
@@ -22,12 +22,17 @@ export default function BookingSection() {
     adults: '2',
     children: '0',
     rooms: '1',
-    roomCategory: 'Deluxe Room',
+    roomCategory: 'Mountain View Boutique Cottage',
+    mealPlan: 'CP',
     specialRequests: '',
   });
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+
+  const currentRoomObj = ROOM_CATEGORIES.find((r) => r.name === formData.roomCategory) || ROOM_CATEGORIES[1];
+  const unitRate = currentRoomObj?.pricing?.[formData.mealPlan] || 3999;
+  const formattedPrice = `₹${unitRate.toLocaleString('en-IN')} / night`;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -71,8 +76,8 @@ export default function BookingSection() {
     e.preventDefault();
     if (!validate()) return;
 
-    // Strict WhatsApp message template
-    const message = `Hello Parvat Valley Resort,\n\nI would like to enquire about a stay.\n\nName: ${formData.guestName.trim()}\nMobile: ${formData.mobileNumber.trim()}\nCheck-in: ${formData.checkInDate}\nCheck-out: ${formData.checkOutDate}\nAdults: ${formData.adults}\nChildren: ${formData.children || '0'}\nRooms: ${formData.rooms}\nPreferred Room: ${formData.roomCategory}\nSpecial Requests: ${formData.specialRequests.trim() || 'None'}\n\nPlease confirm availability and share the applicable rates.`;
+    // Strict WhatsApp message template per specification:
+    const message = `Hello Nature Nest Retreat!\n\nI would like to enquire about a booking.\n\nGuest Name: ${formData.guestName.trim()}\nPhone: ${formData.mobileNumber.trim()}\nRoom Category: ${formData.roomCategory}\nCheck-in: ${formData.checkInDate}\nCheck-out: ${formData.checkOutDate}\nAdults: ${formData.adults}\nChildren: ${formData.children || '0'}\nMeal Plan: ${formData.mealPlan} (${MEAL_PLANS[formData.mealPlan]?.name || formData.mealPlan})\nSelected Price: ${formattedPrice}\n\nAdditional Requirements: ${formData.specialRequests.trim() || 'None'}\n\nPlease share availability and booking confirmation details.\n\nThank you!`;
 
     const whatsappUrl = `https://wa.me/${RESORT_INFO.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
@@ -81,10 +86,6 @@ export default function BookingSection() {
 
   return (
     <section id="book" className="py-20 sm:py-28 bg-forest-dark text-warm-ivory relative overflow-hidden">
-      {/* Decorative background accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-muted-gold/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-950/40 rounded-full blur-3xl pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
@@ -98,19 +99,19 @@ export default function BookingSection() {
             </div>
 
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-warm-ivory tracking-tight mb-6">
-              Reserve Your <span className="block italic font-normal text-muted-gold">Pushkar Sanctuary</span>
+              Reserve Your <span className="block italic font-normal text-muted-gold">Himalayan Sanctuary</span>
             </h2>
 
             <p className="text-sand-beige/90 text-sm sm:text-base leading-relaxed mb-8 font-light">
-              Connect directly with our resort management for confirmed room availability, custom pilgrimage packages, 
-              and family holiday stays. No hidden fees or third-party markups.
+              Connect directly with our retreat management in Tapovan, Rishikesh for confirmed room availability, 
+              custom yoga retreats, and restful family stays. Direct rates with no intermediary commissions.
             </p>
 
             <div className="space-y-4 mb-8">
               {[
-                { title: 'Best Rate Assurance', desc: 'Direct pricing without intermediary OTA booking commissions.' },
-                { title: 'Personalized Flexibility', desc: 'Flexible arrival coordination and special dietary arrangements.' },
-                { title: 'Instant WhatsApp Communication', desc: 'Real-time chat with the property team on +91 96363 52306.' },
+                { title: 'Best Direct Tariff Assurance', desc: 'Direct rates for EP, CP, and MAP meal plans with zero middleman commissions.' },
+                { title: 'Personalized Retreat Experience', desc: 'Custom meal preparations, yoga shala timing coordination, and river excursions.' },
+                { title: 'Instant WhatsApp Communication', desc: 'Chat directly with the property team on +91 96363 52306 or +91 91192 12306.' },
               ].map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 bg-forest-green/40 p-4 rounded-xl border border-muted-gold/20">
                   <CheckCircle2 className="w-5 h-5 text-muted-gold shrink-0 mt-0.5" />
@@ -124,7 +125,7 @@ export default function BookingSection() {
 
             <div className="pt-2 flex items-center gap-4 text-xs text-sand-beige/70">
               <ShieldCheck className="w-4 h-4 text-muted-gold" />
-              <span>Check-in: 12:00 PM | Check-out: 12:00 PM</span>
+              <span>Check-in: 02:00 PM | Check-out: 11:00 AM</span>
             </div>
           </div>
 
@@ -141,7 +142,7 @@ export default function BookingSection() {
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 bg-forest-green/10 text-forest-green px-3 py-1 rounded-full text-xs font-semibold">
-                  <span>Fast Response</span>
+                  <span>Direct Desk</span>
                 </div>
               </div>
 
@@ -153,11 +154,11 @@ export default function BookingSection() {
                   </h4>
                   <p className="text-xs sm:text-sm text-dark-charcoal/80 max-w-md mx-auto">
                     Your request details have been dispatched to <strong>+91 96363 52306</strong>. 
-                    We look forward to welcoming you to Parvat Valley Resort.
+                    We look forward to welcoming you to Nature Nest Retreat in Tapovan, Rishikesh.
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="text-xs uppercase tracking-wider text-forest-green hover:underline font-semibold"
+                    className="text-xs uppercase tracking-wider text-forest-green hover:underline font-semibold cursor-pointer"
                   >
                     Send another enquiry
                   </button>
@@ -194,7 +195,7 @@ export default function BookingSection() {
 
                     <div>
                       <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1">
-                        Mobile Number <span className="text-red-600">*</span>
+                        Phone / Mobile <span className="text-red-600">*</span>
                       </label>
                       <div className="relative">
                         <Phone className="w-4 h-4 text-muted-gold absolute left-3 top-3.5 pointer-events-none" />
@@ -203,7 +204,7 @@ export default function BookingSection() {
                           name="mobileNumber"
                           value={formData.mobileNumber}
                           onChange={handleChange}
-                          placeholder="10-digit mobile number"
+                          placeholder="10-digit mobile"
                           className={`w-full pl-9 pr-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border bg-white ${
                             errors.mobileNumber ? 'border-red-500' : 'border-sand-beige focus:border-muted-gold'
                           }`}
@@ -239,6 +240,7 @@ export default function BookingSection() {
                           required
                         />
                       </div>
+                      <span className="text-[10px] text-dark-charcoal/60 mt-0.5 block">Check-in: 02:00 PM</span>
                       {errors.checkInDate && (
                         <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1">
                           <AlertCircle className="w-3 h-3 shrink-0" />
@@ -265,6 +267,7 @@ export default function BookingSection() {
                           required
                         />
                       </div>
+                      <span className="text-[10px] text-dark-charcoal/60 mt-0.5 block">Check-out: 11:00 AM</span>
                       {errors.checkOutDate && (
                         <p className="text-[11px] text-red-600 mt-1 flex items-center gap-1">
                           <AlertCircle className="w-3 h-3 shrink-0" />
@@ -274,7 +277,87 @@ export default function BookingSection() {
                     </div>
                   </div>
 
-                  {/* Occupancy: 1-col on small mobile, 3-col on >= 420px */}
+                  {/* Room Category */}
+                  <div>
+                    <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1">
+                      Room Category
+                    </label>
+                    <div className="relative">
+                      <Home className="w-4 h-4 text-muted-gold absolute left-3 top-3.5 pointer-events-none" />
+                      <select
+                        name="roomCategory"
+                        value={formData.roomCategory}
+                        onChange={handleChange}
+                        className="w-full pl-9 pr-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold font-medium cursor-pointer"
+                      >
+                        {ROOM_CATEGORIES.map((room) => (
+                          <option key={room.id} value={room.name}>
+                            {room.name} — {room.badge}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Meal Plan Selector */}
+                  <div>
+                    <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                      <UtensilsCrossed className="w-3.5 h-3.5 text-muted-gold" />
+                      <span>Meal Plan Option</span>
+                    </label>
+                    <div className="grid grid-cols-3 gap-2">
+                      {Object.entries(MEAL_PLANS).map(([code, plan]) => {
+                        const isSelected = formData.mealPlan === code;
+                        const priceForPlan = currentRoomObj?.pricing?.[code];
+                        return (
+                          <button
+                            key={code}
+                            type="button"
+                            onClick={() => setFormData((prev) => ({ ...prev, mealPlan: code }))}
+                            className={`p-2.5 rounded-lg border text-left transition-all min-h-[44px] cursor-pointer touch-manipulation ${
+                              isSelected
+                                ? 'bg-forest-green text-warm-ivory border-forest-green shadow-sm'
+                                : 'bg-white text-dark-charcoal border-sand-beige hover:border-muted-gold/60'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="font-bold text-xs">{code}</span>
+                              {priceForPlan && (
+                                <span className={`text-[11px] font-semibold ${isSelected ? 'text-sand-beige' : 'text-forest-green'}`}>
+                                  ₹{priceForPlan.toLocaleString('en-IN')}
+                                </span>
+                              )}
+                            </div>
+                            <p className={`text-[10px] truncate mt-0.5 ${isSelected ? 'text-sand-beige/90' : 'text-dark-charcoal/70'}`}>
+                              {plan.short}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Dynamic Price Display */}
+                  <div className="bg-sand-beige/50 border border-muted-gold/40 rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-forest-green font-bold block">
+                        Selected Tariff ({formData.mealPlan} Plan)
+                      </span>
+                      <span className="text-xs text-dark-charcoal/80">
+                        {currentRoomObj?.name}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="font-serif text-lg sm:text-xl font-bold text-forest-dark block">
+                        {formattedPrice}
+                      </span>
+                      <span className="text-[10px] text-dark-charcoal/60">
+                        + Taxes · Direct Booking Rate
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Occupancy */}
                   <div className="grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3">
                     <div>
                       <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1">
@@ -286,8 +369,8 @@ export default function BookingSection() {
                         onChange={handleChange}
                         className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold cursor-pointer"
                       >
-                        {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                          <option key={n} value={n}>{n} Adult{n > 1 ? 's' : ''}</option>
+                        {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                          <option key={num} value={num}>{`${num} Adult${num > 1 ? 's' : ''}`}</option>
                         ))}
                       </select>
                     </div>
@@ -302,8 +385,8 @@ export default function BookingSection() {
                         onChange={handleChange}
                         className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold cursor-pointer"
                       >
-                        {[0, 1, 2, 3, 4, 5].map((n) => (
-                          <option key={n} value={n}>{n} Child{n === 1 ? '' : 'ren'}</option>
+                        {[0, 1, 2, 3, 4].map((num) => (
+                          <option key={num} value={num}>{`${num} Child${num === 1 ? '' : 'ren'}`}</option>
                         ))}
                       </select>
                     </div>
@@ -318,30 +401,9 @@ export default function BookingSection() {
                         onChange={handleChange}
                         className="w-full px-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold cursor-pointer"
                       >
-                        {[1, 2, 3, 4, 5, 6].map((n) => (
-                          <option key={n} value={n}>{n} Room{n > 1 ? 's' : ''}</option>
+                        {[1, 2, 3, 4, 5].map((num) => (
+                          <option key={num} value={num}>{`${num} Room${num > 1 ? 's' : ''}`}</option>
                         ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Room Category */}
-                  <div>
-                    <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1">
-                      Preferred Room Category
-                    </label>
-                    <div className="relative">
-                      <Home className="w-4 h-4 text-muted-gold absolute left-3 top-3.5 pointer-events-none" />
-                      <select
-                        name="roomCategory"
-                        value={formData.roomCategory}
-                        onChange={handleChange}
-                        className="w-full pl-9 pr-3 py-2.5 sm:py-2 text-base sm:text-sm min-h-[44px] rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold font-medium cursor-pointer"
-                      >
-                        <option value="Deluxe Room">Deluxe Room (Signature Wood & Bedding)</option>
-                        <option value="Luxury Room">Luxury Room (Spacious Pool/Mountain Vantage)</option>
-                        <option value="Standard Room">Standard Room (Restful & Peaceful)</option>
-                        <option value="Any Available Category">Any Available Room Category</option>
                       </select>
                     </div>
                   </div>
@@ -349,19 +411,19 @@ export default function BookingSection() {
                   {/* Special Requests */}
                   <div>
                     <label className="block text-xs font-semibold text-forest-dark uppercase tracking-wider mb-1">
-                      Special Requests (Optional)
+                      Additional Requirements
                     </label>
                     <textarea
                       name="specialRequests"
                       value={formData.specialRequests}
                       onChange={handleChange}
                       rows={2}
-                      placeholder="e.g. Early check-in request, pool view preferred..."
+                      placeholder="e.g. Balcony cottage preference, yoga session query, arriving after 6 PM..."
                       className="w-full p-3 text-base sm:text-sm rounded-lg border border-sand-beige bg-white text-dark-charcoal focus:border-muted-gold resize-none"
                     />
                   </div>
 
-                  {/* Submit Button */}
+                  {/* Submit CTA */}
                   <div className="pt-2">
                     <button
                       type="submit"
@@ -370,9 +432,10 @@ export default function BookingSection() {
                       <MessageSquare className="w-4 h-4 fill-white" />
                       <span>Send Enquiry via WhatsApp</span>
                     </button>
-                    <p className="text-[11px] text-center text-dark-charcoal/60 mt-2">
-                      Connects directly to Parvat Valley Resort on WhatsApp • <strong>+91 96363 52306</strong>
-                    </p>
+                    <div className="flex flex-col sm:flex-row items-center justify-between text-[11px] text-dark-charcoal/70 mt-2.5 gap-1">
+                      <span>WhatsApp Desk: <strong>+91 96363 52306</strong></span>
+                      <span>Alternate Contact: <strong>+91 91192 12306</strong></span>
+                    </div>
                   </div>
                 </form>
               )}

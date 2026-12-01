@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#10291E"/>
-  <!-- Sun / Horizon Dot -->
-  <circle cx="32" cy="22" r="4.5" fill="#B99A62"/>
-  <!-- Main Aravalli Mountain Ridge -->
-  <path d="M6 46H21L32 23L43 46H58" stroke="#B99A62" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Inner Mountain Ridge Accent -->
-  <path d="M25 46L32 32L39 46" stroke="#E8DFCF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.8"/>
+  <rect width="64" height="64" rx="14" fill="#102A22"/>
+  <!-- Champagne Gold Sun Accent -->
+  <circle cx="32" cy="20" r="5" fill="#B99A62"/>
+  <!-- Himalayan Mountain Silhouette -->
+  <path d="M8 46L24 24L34 37L42 27L56 46" stroke="#B99A62" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Organic Valley & Nest Curve -->
+  <path d="M16 46C22 50 42 50 48 46" stroke="#A7B49B" stroke-width="2" stroke-linecap="round"/>
 </svg>

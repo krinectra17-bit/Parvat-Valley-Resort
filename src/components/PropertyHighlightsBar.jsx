@@ -1,13 +1,13 @@
 import React from 'react';
-import { MapPin, Waves, Utensils, Clock } from 'lucide-react';
+import { MapPin, Waves, HeartHandshake, Clock } from 'lucide-react';
 import { RESORT_INFO } from '../data/resortData';
 
 export default function PropertyHighlightsBar() {
   const highlights = [
     {
       icon: MapPin,
-      title: 'Foothills Setting',
-      desc: 'Near Savitri Mata Mandir',
+      title: 'Tapovan, Rishikesh',
+      desc: 'Foothills of the Himalayas',
     },
     {
       icon: Waves,
@@ -15,9 +15,9 @@ export default function PropertyHighlightsBar() {
       desc: 'Mountain Vantage View',
     },
     {
-      icon: Utensils,
-      title: 'Pure Vegetarian',
-      desc: 'Fresh Traditional Dining',
+      icon: HeartHandshake,
+      title: 'Two Yoga Shalas',
+      desc: 'Tranquil Practice Spaces',
     },
     {
       icon: Clock,

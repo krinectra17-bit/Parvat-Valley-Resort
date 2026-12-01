@@ -1,10 +1,25 @@
-import React from 'react';
-import { Check, Calendar } from 'lucide-react';
-import { ROOM_CATEGORIES } from '../data/resortData';
+import React, { useState } from 'react';
+import { Check, Calendar, Users, Coffee, Utensils, BedDouble } from 'lucide-react';
+import { ROOM_CATEGORIES, MEAL_PLANS, RESORT_INFO } from '../data/resortData';
 
 export default function Accommodations({ onOpenBooking }) {
+  // Track selected meal plan per room card (defaults to CP: Room + Breakfast)
+  const [selectedPlans, setSelectedPlans] = useState({
+    'garden-serenity-room': 'CP',
+    'mountain-view-cottage': 'CP',
+    'family-retreat-room': 'CP',
+    'family-harmony-room': 'CP',
+  });
+
+  const handlePlanChange = (roomId, planCode) => {
+    setSelectedPlans((prev) => ({
+      ...prev,
+      [roomId]: planCode,
+    }));
+  };
+
   return (
-    <section id="stay" className="py-16 sm:py-24 bg-[#F4EFE6] text-dark-charcoal relative">
+    <section id="stay" className="py-16 sm:py-24 bg-[#F5EFE6] text-dark-charcoal relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -12,107 +27,183 @@ export default function Accommodations({ onOpenBooking }) {
           <div className="inline-flex items-center gap-2 mb-2 sm:mb-3">
             <span className="h-px w-6 sm:w-8 bg-muted-gold" />
             <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-forest-green font-semibold">
-              Accommodations
+              Boutique Accommodations
             </span>
             <span className="h-px w-6 sm:w-8 bg-muted-gold" />
           </div>
 
           <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold text-forest-dark tracking-tight mb-3 sm:mb-4">
-            Find Your Perfect Stay
+            Sanctuaries in the Hills
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-dark-charcoal/80 font-light leading-relaxed">
-            Explore our accommodation options and choose a stay that suits your visit. 
-            All rooms are designed for rest and comfort after exploring holy Pushkar.
+            Every room at Nature Nest Retreat features a private balcony overlooking serene gardens and forested Himalayan peaks. 
+            Choose your preferred room category and meal plan below.
           </p>
 
-          <div className="mt-4 inline-block bg-warm-ivory border border-muted-gold/40 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-lg text-[11px] sm:text-xs text-dark-charcoal/75">
-            <strong>Authentic Property Notice:</strong> Rates and seasonal availability are confirmed directly via WhatsApp or phone.
+          {/* Transparent Meal Plan Legend */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs">
+            <div className="bg-warm-ivory border border-sand-beige px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-2">
+              <span className="font-bold text-forest-green">EP:</span>
+              <span className="text-dark-charcoal/80">Room Only</span>
+            </div>
+            <div className="bg-warm-ivory border border-sand-beige px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-2">
+              <Coffee className="w-3.5 h-3.5 text-muted-gold" />
+              <span className="font-bold text-forest-green">CP:</span>
+              <span className="text-dark-charcoal/80">Room + Breakfast</span>
+            </div>
+            <div className="bg-warm-ivory border border-sand-beige px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-2">
+              <Utensils className="w-3.5 h-3.5 text-muted-gold" />
+              <span className="font-bold text-forest-green">MAP:</span>
+              <span className="text-dark-charcoal/80">Room + Breakfast + Dinner</span>
+            </div>
           </div>
         </div>
 
-        {/* Accommodation Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+        {/* Accommodation Cards Grid: 2 columns on lg, 1 column on mobile/tablet */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {ROOM_CATEGORIES.map((room) => {
-            const isDeluxe = room.id === 'deluxe-room';
+            const currentPlan = selectedPlans[room.id] || 'CP';
+            const currentPrice = room.pricing[currentPlan];
+
             return (
               <div
                 key={room.id}
-                className={`flex flex-col bg-warm-ivory rounded-xl sm:rounded-2xl overflow-hidden border transition-all duration-300 hover:shadow-luxury-hover group ${
-                  isDeluxe
-                    ? 'border-muted-gold/80 shadow-luxury ring-1 ring-muted-gold/40'
-                    : 'border-sand-beige/70 shadow-sm'
-                }`}
+                className="flex flex-col bg-warm-ivory rounded-2xl overflow-hidden border border-sand-beige/90 shadow-luxury hover:shadow-luxury-hover transition-all duration-300 group"
               >
-                {/* Image Container */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-sand-beige/50">
+                {/* Image Container with Visual Badges */}
+                <div className="relative aspect-[16/10] overflow-hidden bg-sand-beige/40">
                   <img
                     src={room.image}
                     alt={room.imageAlt}
-                    className="w-full h-full object-cover object-center group-hover:scale-103 transition-transform duration-500 ease-out"
+                    className="w-full h-full object-cover object-center group-hover:scale-104 transition-transform duration-700 ease-out"
                     loading="lazy"
                   />
                   
-                  {/* Category Badge */}
-                  <div className="absolute top-3 left-3 bg-forest-dark/85 backdrop-blur-md border border-muted-gold/30 px-2.5 py-1 rounded text-warm-ivory text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
-                    {room.badge}
+                  {/* Top Badges */}
+                  <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                    <span className="bg-forest-dark/90 border border-muted-gold/40 px-3 py-1 rounded text-warm-ivory text-[10px] sm:text-xs uppercase tracking-wider font-semibold">
+                      {room.badge}
+                    </span>
                   </div>
 
-                  {isDeluxe && (
-                    <div className="absolute bottom-3 left-3 right-3 bg-forest-dark/90 backdrop-blur-md px-3 py-1.5 rounded text-[10px] sm:text-[11px] text-warm-ivory border border-muted-gold/30 flex items-center justify-between">
-                      <span className="text-muted-gold font-medium">Authentic Room Photo</span>
-                      <span className="text-[10px] text-sand-beige">Property Verified</span>
+                  {/* Bottom Capacity & View Ribbon */}
+                  <div className="absolute bottom-3 left-3 right-3 bg-forest-dark/90 px-3.5 py-2 rounded-lg border border-muted-gold/30 text-warm-ivory flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-1.5 text-sand-beige">
+                      <BedDouble className="w-3.5 h-3.5 text-muted-gold" />
+                      <span>{room.view}</span>
                     </div>
-                  )}
+                    <div className="flex items-center gap-1 text-warm-ivory font-medium">
+                      <Users className="w-3.5 h-3.5 text-muted-gold" />
+                      <span>{room.capacity}</span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Content Container */}
-                <div className="p-5 sm:p-7 flex flex-col flex-grow justify-between text-left">
+                {/* Card Body */}
+                <div className="p-6 sm:p-7 flex flex-col flex-grow justify-between text-left">
                   <div>
-                    {/* Room Title */}
-                    <div className="mb-2">
-                      <h3 className="font-serif text-xl sm:text-2xl font-bold text-forest-dark group-hover:text-forest-green transition-colors">
+                    {/* Room Name & Description */}
+                    <div className="mb-4">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-forest-dark group-hover:text-forest-green transition-colors">
                         {room.name}
                       </h3>
-                      <p className="text-xs text-muted-gold font-medium mt-0.5 tracking-wide">
-                        {room.tagline}
+                      <p className="text-xs sm:text-sm text-dark-charcoal/80 leading-relaxed mt-2 font-light">
+                        {room.description}
                       </p>
                     </div>
 
-                    {/* Room Description */}
-                    <p className="text-xs sm:text-sm text-dark-charcoal/80 leading-relaxed mb-5 font-normal">
-                      {room.description}
-                    </p>
+                    {/* Interactive Meal Plan Selector */}
+                    <div className="my-5 p-3.5 bg-[#EFE8DC]/60 rounded-xl border border-sand-beige">
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="text-[11px] uppercase tracking-wider font-semibold text-forest-dark">
+                          Select Meal Plan
+                        </span>
+                        <span className="text-[10px] text-muted-gold font-medium uppercase tracking-wider">
+                          Instant Price Update
+                        </span>
+                      </div>
+
+                      {/* 3 Meal Plan Buttons */}
+                      <div className="grid grid-cols-3 gap-2">
+                        {['EP', 'CP', 'MAP'].map((code) => {
+                          const isSelected = currentPlan === code;
+                          const price = room.pricing[code];
+                          const planInfo = MEAL_PLANS[code];
+
+                          return (
+                            <button
+                              key={code}
+                              type="button"
+                              onClick={() => handlePlanChange(room.id, code)}
+                              className={`p-2.5 rounded-lg border text-center transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'bg-forest-green text-warm-ivory border-forest-green shadow-sm ring-1 ring-forest-green'
+                                  : 'bg-warm-ivory text-dark-charcoal border-sand-beige hover:border-muted-gold/60'
+                              }`}
+                            >
+                              <div className="font-bold text-xs">{code}</div>
+                              <div className={`text-[9px] ${isSelected ? 'text-sand-beige' : 'text-dark-charcoal/70'}`}>
+                                {planInfo.short}
+                              </div>
+                              <div className={`text-xs font-semibold mt-1 ${isSelected ? 'text-muted-gold' : 'text-forest-dark'}`}>
+                                ₹{price.toLocaleString('en-IN')}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Active Price Summary Row */}
+                    <div className="flex items-baseline justify-between pb-4 mb-4 border-b border-sand-beige/80">
+                      <div>
+                        <span className="text-[10px] uppercase tracking-wider text-dark-charcoal/60 block">
+                          Selected Tariff ({MEAL_PLANS[currentPlan].short})
+                        </span>
+                        <div className="flex items-baseline gap-1.5 mt-0.5">
+                          <span className="font-serif text-3xl sm:text-4xl font-bold text-forest-dark">
+                            ₹{currentPrice.toLocaleString('en-IN')}
+                          </span>
+                          <span className="text-xs text-dark-charcoal/70 font-light">/ night</span>
+                        </div>
+                      </div>
+
+                      <div className="text-right">
+                        <span className="text-[10px] text-dark-charcoal/60 block">Extra Adult</span>
+                        <span className="text-xs font-semibold text-forest-green">
+                          +₹{room.extraAdultPricing[currentPlan].toLocaleString('en-IN')} / night
+                        </span>
+                      </div>
+                    </div>
 
                     {/* Verified Amenities */}
-                    <div className="space-y-2 pt-3.5 border-t border-sand-beige/80 mb-5">
-                      <p className="text-[10px] sm:text-[11px] uppercase tracking-wider text-forest-green font-semibold">
-                        Included Room Amenities
+                    <div className="space-y-2 mb-6">
+                      <p className="text-[10px] uppercase tracking-wider text-forest-green font-bold">
+                        Room Inclusions & Amenities
                       </p>
-                      {room.amenities.map((amenity, idx) => (
-                        <div key={idx} className="flex items-start gap-2">
-                          <Check className="w-3.5 h-3.5 text-muted-gold shrink-0 mt-0.5" />
-                          <span className="text-xs text-dark-charcoal/85 leading-snug">{amenity}</span>
-                        </div>
-                      ))}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {room.features.map((feature, idx) => (
+                          <div key={idx} className="flex items-start gap-2">
+                            <Check className="w-3.5 h-3.5 text-muted-gold shrink-0 mt-0.5" />
+                            <span className="text-xs text-dark-charcoal/85 leading-snug">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Enquiry Action Button */}
-                  <div className="pt-4 border-t border-sand-beige/60">
+                  {/* Book This Room Action */}
+                  <div className="pt-2">
                     <button
-                      onClick={() => onOpenBooking(room.name)}
-                      className={`w-full py-3.5 px-4 rounded-lg font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all active:scale-95 touch-manipulation min-h-[44px] cursor-pointer ${
-                        isDeluxe
-                          ? 'bg-muted-gold hover:bg-gold-light text-forest-dark shadow-sm'
-                          : 'bg-forest-green hover:bg-forest-dark text-warm-ivory'
-                      }`}
+                      onClick={() => onOpenBooking(room.name, currentPlan)}
+                      className="w-full bg-forest-green hover:bg-forest-dark text-warm-ivory py-3.5 px-4 rounded-xl font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-all active:scale-95 touch-manipulation min-h-[44px] shadow hover:shadow-md cursor-pointer"
                     >
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Enquire About This Room</span>
+                      <Calendar className="w-4 h-4 text-muted-gold" />
+                      <span>Book This Room &middot; {currentPlan} (₹{currentPrice.toLocaleString('en-IN')})</span>
                     </button>
                     <p className="text-[10px] text-center text-dark-charcoal/60 mt-2">
-                      Instant WhatsApp Enquiry &middot; No Online Advance Payment
+                      Direct WhatsApp Enquiry with Resort Desk &middot; No Advance Payment Here
                     </p>
                   </div>
 
@@ -122,10 +213,25 @@ export default function Accommodations({ onOpenBooking }) {
           })}
         </div>
 
-        {/* Accommodation Honest Note */}
-        <div className="mt-10 sm:mt-12 text-center text-[11px] sm:text-xs text-dark-charcoal/70 max-w-2xl mx-auto italic">
-          * Interior photograph showcases authentic Deluxe Room styling at Parvat Valley Resort. 
-          Please enquire with your check-in and check-out dates for custom room allotment and active rates.
+        {/* Extra Adult Policy Strip */}
+        <div className="mt-12 bg-warm-ivory rounded-xl p-5 sm:p-6 border border-muted-gold/40 shadow-sm max-w-4xl mx-auto text-left">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 className="font-serif text-lg font-bold text-forest-dark">
+                Extra Adult & Child Policy
+              </h4>
+              <p className="text-xs text-dark-charcoal/80 mt-1 font-light">
+                Extra adult tariff: EP: ₹{RESORT_INFO.policies.extraAdult.EP} &middot; CP: ₹{RESORT_INFO.policies.extraAdult.CP} &middot; MAP: ₹{RESORT_INFO.policies.extraAdult.MAP} per night.
+                Children 0–6 years stay complimentary.
+              </p>
+            </div>
+            <a
+              href="#policies"
+              className="text-xs font-semibold uppercase tracking-wider text-forest-green hover:text-muted-gold transition-colors shrink-0"
+            >
+              View Full Policy Details &rarr;
+            </a>
+          </div>
         </div>
 
       </div>

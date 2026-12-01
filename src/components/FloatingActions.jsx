@@ -6,7 +6,7 @@ export default function FloatingActions({ onOpenBooking }) {
   const [showTooltip, setShowTooltip] = useState(false);
 
   const defaultWhatsappUrl = `https://wa.me/${RESORT_INFO.contact.whatsappNumber}?text=${encodeURIComponent(
-    'Hello Parvat Valley Resort,\n\nI would like to enquire about a room stay at your resort in Pushkar.\n\nPlease share availability and room rates.'
+    'Hello Nature Nest Retreat!\n\nI would like to enquire about a room stay at your retreat in Tapovan, Rishikesh.\n\nPlease share availability and room rates.\n\nThank you!'
   )}`;
 
   return (
@@ -16,8 +16,8 @@ export default function FloatingActions({ onOpenBooking }) {
         {/* Tooltip */}
         {showTooltip && (
           <div className="bg-forest-dark text-warm-ivory text-xs px-3 py-2 rounded-lg shadow-xl border border-muted-gold/40 animate-fade-in flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-ping" />
-            <span>Chat on WhatsApp with Resort Team</span>
+            <span className="w-2 h-2 rounded-full bg-[#25D366]" />
+            <span>Chat with Nature Nest Retreat</span>
           </div>
         )}
 
@@ -29,11 +29,8 @@ export default function FloatingActions({ onOpenBooking }) {
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
           className="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-4 focus:ring-[#25D366]/40 relative group"
-          aria-label="Direct WhatsApp Enquiry with Parvat Valley Resort"
+          aria-label="Direct WhatsApp Enquiry with Nature Nest Retreat"
         >
-          {/* Subtle pulse ring */}
-          <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping group-hover:hidden" />
-          
           {/* WhatsApp icon */}
           <svg
             className="w-8 h-8 fill-current relative z-10"
@@ -46,9 +43,9 @@ export default function FloatingActions({ onOpenBooking }) {
       </div>
 
       {/* Mobile Sticky Bottom Action Bar (Only on viewports < 640px) */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-forest-dark/95 backdrop-blur-md border-t border-muted-gold/30 px-3 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl flex items-center justify-between gap-2.5">
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-forest-dark border-t border-muted-gold/30 px-3 pt-2 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-2xl flex items-center justify-between gap-2.5">
         <a
-          href={`tel:${RESORT_INFO.contact.phoneRaw}`}
+          href={`tel:${RESORT_INFO.contact.phonePrimaryRaw}`}
           className="flex-1 bg-forest-green hover:bg-forest-green/80 text-warm-ivory text-xs font-semibold uppercase tracking-wider py-2.5 px-2 rounded-lg flex items-center justify-center gap-1.5 border border-muted-gold/30 min-h-[44px] touch-manipulation active:scale-95"
         >
           <Phone className="w-3.5 h-3.5 text-muted-gold" />

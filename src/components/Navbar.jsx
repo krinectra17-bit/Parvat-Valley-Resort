@@ -28,13 +28,13 @@ export default function Navbar({ onOpenBooking }) {
     }
   }, [isMobileMenuOpen]);
 
-  // Requested Navigation Items: Home, Stay, Experiences, Gallery, Location, and Contact
+  // Exact navigation links per Section 3: Home, Stay, Experiences, Facilities, Gallery, Contact
   const navLinks = [
     { name: 'Home', href: '#hero' },
     { name: 'Stay', href: '#stay' },
     { name: 'Experiences', href: '#experiences' },
+    { name: 'Facilities', href: '#facilities' },
     { name: 'Gallery', href: '#gallery' },
-    { name: 'Location', href: '#contact' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -47,17 +47,17 @@ export default function Navbar({ onOpenBooking }) {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-forest-dark/95 backdrop-blur-md shadow-lg py-2.5 sm:py-3.5 border-b border-muted-gold/20'
+            ? 'bg-forest-dark/95 shadow-lg py-2.5 sm:py-3.5 border-b border-muted-gold/20'
             : 'bg-gradient-to-b from-forest-dark/85 via-forest-dark/35 to-transparent py-3.5 sm:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
-            {/* Left: New PARVAT VALLEY Wordmark */}
+            {/* Left: NATURE NEST RETREAT Wordmark */}
             <a
               href="#hero"
               className="group focus:outline-none transition-transform hover:opacity-95 text-left py-1 shrink-0"
-              aria-label="Parvat Valley Resort Pushkar Home"
+              aria-label="Nature Nest Retreat Tapovan Rishikesh Home"
             >
               <BrandLogo
                 variant="light"
@@ -103,7 +103,7 @@ export default function Navbar({ onOpenBooking }) {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 rounded-lg text-warm-ivory hover:text-muted-gold hover:bg-forest-green/40 focus:outline-none touch-manipulation min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer"
+                className="p-2 rounded-lg text-warm-ivory hover:text-muted-gold hover:bg-forest-green/40 focus:outline-none touch-manipulation min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
                 aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isMobileMenuOpen}
               >
@@ -123,7 +123,7 @@ export default function Navbar({ onOpenBooking }) {
         <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop with touch dismiss */}
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-black/80 transition-opacity"
             onClick={() => setIsMobileMenuOpen(false)}
           />
 
@@ -135,7 +135,7 @@ export default function Navbar({ onOpenBooking }) {
                 <BrandLogo variant="light" size="sm" />
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-2 rounded-md text-warm-ivory hover:text-muted-gold focus:outline-none min-w-[40px] min-h-[40px] flex items-center justify-center touch-manipulation"
+                  className="p-2 rounded-md text-warm-ivory hover:text-muted-gold focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation cursor-pointer"
                   aria-label="Close navigation"
                 >
                   <X className="w-5 h-5" />
@@ -149,7 +149,7 @@ export default function Navbar({ onOpenBooking }) {
                     key={link.name}
                     href={link.href}
                     onClick={handleNavLinkClick}
-                    className="text-sm uppercase tracking-widest text-warm-ivory hover:text-muted-gold hover:bg-forest-green/20 px-3 py-3 rounded-lg transition-colors font-medium border-b border-white/5 flex items-center justify-between touch-manipulation"
+                    className="text-sm uppercase tracking-widest text-warm-ivory hover:text-muted-gold hover:bg-forest-green/20 px-3 py-3 rounded-lg transition-colors font-medium border-b border-white/5 flex items-center justify-between touch-manipulation min-h-[44px]"
                   >
                     <span>{link.name}</span>
                     <span className="text-muted-gold/50 text-xs">&rarr;</span>
@@ -165,14 +165,14 @@ export default function Navbar({ onOpenBooking }) {
                   setIsMobileMenuOpen(false);
                   onOpenBooking();
                 }}
-                className="w-full bg-muted-gold hover:bg-gold-light text-forest-dark font-semibold text-xs tracking-widest uppercase py-3.5 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 touch-manipulation cursor-pointer"
+                className="w-full bg-muted-gold hover:bg-gold-light text-forest-dark font-semibold text-xs tracking-widest uppercase py-3.5 rounded-lg flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 touch-manipulation cursor-pointer min-h-[44px]"
               >
                 <Calendar className="w-4 h-4" />
                 <span>Book Your Stay</span>
               </button>
 
               <p className="text-[10px] text-warm-ivory/60 text-center tracking-wider uppercase pt-1">
-                Kharekhari Road &middot; Pushkar, Rajasthan
+                Tapovan &middot; Rishikesh, Uttarakhand
               </p>
             </div>
           </div>
